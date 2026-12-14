@@ -813,4 +813,906 @@
     }
 
     .dot.active {
- 
+      width: 20px;
+      background: var(--burgundy);
+    }
+
+    .footer-step-text {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Confetti hearts layer */
+    .hearts-rain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .rain-heart {
+      position: absolute;
+      top: -24px;
+      color: var(--burgundy);
+      animation: fallHeart linear forwards;
+    }
+
+    @keyframes fallHeart {
+      to {
+        transform: translateY(720px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Inline customization drawer */
+    .custom-drawer {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(248, 245, 240, 0.98);
+      z-index: 30;
+      padding: 22px 20px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .custom-drawer.open {
+      display: flex;
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--ink-main);
+      margin-bottom: 4px;
+    }
+
+    .drawer-sub {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 11px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 4px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--ink-main);
+    }
+
+    .form-group input:focus {
+      outline: 2px solid var(--burgundy);
+    }
+
+    .form-hint {
+      font-size: 0.69rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mascot-svg-wrap,
+      .floating-heart,
+      .step-view {
+        animation: none !important;
+      }
+      .btn-no {
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .card {
+        padding: 16px 15px 18px;
+        border-radius: 26px;
+        min-height: 640px;
+      }
+      .main-title {
+        font-size: 1.88rem;
+      }
+      .plans-grid {
+        gap: 7px;
+      }
+      .plan-card {
+        padding: 9px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-label="Carta interactiva de invitación">
+    <div class="hearts-rain" id="heartsRain" aria-hidden="true"></div>
+
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-mark">
+        <svg class="brand-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span>un día juntos.</span>
+      </div>
+
+      <div class="top-actions">
+        <span class="pill-badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          TÚ Y YO
+        </span>
+        <button type="button" class="edit-btn" id="openDrawerBtn" aria-label="Personalizar carta y WhatsApp">
+          Editar
+        </button>
+      </div>
+    </header>
+
+    <!-- Companion Selector (Steps 1-3) -->
+    <div class="companion-bar" id="companionBar" role="group" aria-label="Selector de cómplice">
+      <span class="companion-label">Mi cómplice:</span>
+      <div class="companion-group">
+        <button type="button" class="companion-pill" data-companion="cerdito" aria-pressed="true">Cerdito</button>
+        <button type="button" class="companion-pill" data-companion="perrito" aria-pressed="false">Perrito</button>
+      </div>
+    </div>
+
+    <!-- STEP 1: LA PREGUNTA -->
+    <section class="step-view active" id="step1" aria-labelledby="titleStep1">
+      <p class="step-kicker">01 / UNA PREGUNTA DEL CORAZÓN</p>
+      <div class="speech-bubble" id="bubbleStep1">Para Marli...</div>
+
+      <div class="mascot-stage">
+        <svg class="floating-heart fh-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="floating-heart fh-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="floating-heart fh-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <div class="mascot-circle">
+          <div class="mascot-svg-wrap" id="mascotStep1"></div>
+        </div>
+      </div>
+
+      <h1 class="main-title" id="titleStep1">¿Quieres salir<br>conmigo?</h1>
+      <p class="subtitle" id="subtitleStep1">Entre todos los planes del mundo, mi favorito empieza contigo.</p>
+
+      <button type="button" class="btn-primary" id="btnYes">
+        <span>¡Sí, quiero!</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </button>
+
+      <div class="shy-zone" id="shyZone">
+        <button type="button" class="btn-no" id="btnNo">No</button>
+      </div>
+
+      <div class="shy-caption" aria-live="polite">
+        <span id="shyHint">El «No» es un poquito tímido. Intenta tocarlo.</span>
+        <span class="shy-feedback" id="shyFeedback"></span>
+      </div>
+
+      <div class="honest-box" id="honestBox" role="status">
+        <p style="margin-bottom:8px;">Está bien, gracias por responder con sinceridad.</p>
+        <button type="button" class="btn-ghost" id="btnSendNoWa">Enviar respuesta por WhatsApp</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: EL DÍA -->
+    <section class="step-view" id="step2" aria-labelledby="titleStep2">
+      <p class="step-kicker">02 / EL DÍA</p>
+      <div class="speech-bubble">¡Sabía que dirías que sí!</div>
+
+      <div class="mascot-stage" style="width:136px;height:136px;margin-bottom:8px;">
+        <svg class="floating-heart fh-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="floating-heart fh-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <div class="mascot-circle" style="width:120px;height:120px;">
+          <div class="mascot-svg-wrap" id="mascotStep2" style="width:108px;height:108px;"></div>
+        </div>
+      </div>
+
+      <h2 class="main-title" id="titleStep2" style="font-size:1.85rem;margin-bottom:4px;">Elige un día.<br>Yo llevo la ilusión.</h2>
+      <p class="subtitle" style="margin-bottom:12px;">Hagamos un huequito para nosotros.</p>
+
+      <div class="calendar-card" aria-label="Calendario para elegir fecha">
+        <div class="cal-header">
+          <button type="button" class="cal-nav" id="prevMonthBtn" aria-label="Mes anterior">&lt;</button>
+          <span class="cal-month-title" id="calMonthLabel">Diciembre de 2026</span>
+          <button type="button" class="cal-nav" id="nextMonthBtn" aria-label="Mes siguiente">&gt;</button>
+        </div>
+        <div class="cal-weekdays" aria-hidden="true">
+          <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <button type="button" class="btn-primary" id="toStep3Btn">Continuar &rarr;</button>
+      <button type="button" class="link-back" id="backToStep1Btn">&larr; Volver</button>
+    </section>
+
+    <!-- STEP 3: EL PLAN -->
+    <section class="step-view" id="step3" aria-labelledby="titleStep3">
+      <p class="step-kicker">03 / EL PLAN</p>
+      <div class="speech-bubble" id="bubbleStep3">¡Noche de cine! Yo llevo las palomitas.</div>
+
+      <div class="mascot-stage" style="width:126px;height:126px;margin-bottom:6px;">
+        <svg class="floating-heart fh-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="floating-heart fh-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <div class="mascot-circle" style="width:112px;height:112px;">
+          <div class="mascot-svg-wrap" id="mascotStep3" style="width:102px;height:102px;"></div>
+        </div>
+      </div>
+
+      <h2 class="main-title" id="titleStep3" style="font-size:1.75rem;margin-bottom:2px;">¿Qué te gustaría hacer?</h2>
+      <p class="subtitle" style="margin-bottom:10px;">Tú eliges. Yo me apunto.</p>
+
+      <div class="plans-grid" id="plansGrid" role="group" aria-label="Opciones de plan para la cita"></div>
+
+      <button type="button" class="btn-primary" id="toStep4Btn">
+        <span>¡Este es nuestro plan!</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </button>
+      <button type="button" class="link-back" id="backToStep2Btn">&larr; Volver a la fecha</button>
+    </section>
+
+    <!-- STEP 4: NUESTRA CITA -->
+    <section class="step-view" id="step4" aria-labelledby="titleStep4">
+      <div class="speech-bubble" style="margin-bottom:6px;">Nos vemos muy pronto.</div>
+
+      <div class="mascot-stage" style="width:124px;height:124px;margin-bottom:6px;">
+        <svg class="floating-heart fh-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="floating-heart fh-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <div class="mascot-circle" style="width:110px;height:110px;">
+          <div class="mascot-svg-wrap" id="mascotStep4" style="width:100px;height:100px;"></div>
+        </div>
+      </div>
+
+      <span class="yes-pill">&check; ¡ES UN SÍ!</span>
+      <h2 class="main-title" id="titleStep4" style="font-size:1.95rem;margin-bottom:4px;">¡Tenemos una cita!</h2>
+      <p class="subtitle" style="margin-bottom:10px;">Ahora solo falta esperar el día y ser felices.</p>
+
+      <div class="postcard">
+        <div class="postcard-top">
+          <span class="postcard-couple" id="postcardCouple">Jesús y Marli</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--burgundy)" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+
+        <div class="postcard-field-label">FECHA</div>
+        <div class="postcard-field-value" id="summaryDate">17 de diciembre de 2026</div>
+
+        <div class="postcard-field-label">PLAN</div>
+        <div class="postcard-field-value" id="summaryPlan">Noche de cine</div>
+
+        <label class="postcard-field-label" for="extraDetailsInput" style="display:block;">HORA, LUGAR O NOTA (OPCIONAL)</label>
+        <input
+          type="text"
+          id="extraDetailsInput"
+          class="postcard-note-input"
+          placeholder="Ej. A las 19:30, tú me dices dónde..."
+        />
+
+        <p class="postcard-footer-line">Un día para guardar en el corazón.</p>
+      </div>
+
+      <div class="final-actions">
+        <button type="button" class="btn-whatsapp" id="sendWhatsappBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+          </svg>
+          <span>Enviar respuesta por WhatsApp</span>
+        </button>
+
+        <div class="secondary-row">
+          <button type="button" class="btn-ghost" id="copyInviteBtn">Copiar invitación</button>
+          <button type="button" class="btn-ghost" id="changePlanBtn">Cambiar plan</button>
+          <button type="button" class="link-back" id="changeDateBtn">&larr; Cambiar fecha</button>
+        </div>
+        <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Footer Progress -->
+    <footer class="card-footer">
+      <div class="dots" aria-hidden="true">
+        <span class="dot active" data-dot="1"></span>
+        <span class="dot" data-dot="2"></span>
+        <span class="dot" data-dot="3"></span>
+        <span class="dot" data-dot="4"></span>
+      </div>
+      <span class="footer-step-text" id="footerStepText">1 de 4 · Una pregunta</span>
+    </footer>
+
+    <!-- Personalization Drawer -->
+    <aside class="custom-drawer" id="customDrawer" aria-label="Personalizar detalles">
+      <div>
+        <h2 class="drawer-title">Personalizar carta</h2>
+        <p class="drawer-sub">Ajusta los nombres, el mensaje o tu número de WhatsApp para recibir la respuesta.</p>
+
+        <div class="form-group">
+          <label for="inputHerName">Nombre de ella</label>
+          <input type="text" id="inputHerName" value="Marli" />
+        </div>
+
+        <div class="form-group">
+          <label for="inputMyName">Tu nombre</label>
+          <input type="text" id="inputMyName" value="Jesús" />
+        </div>
+
+        <div class="form-group">
+          <label for="inputWhatsapp">Tu número de WhatsApp (con código de país)</label>
+          <input type="tel" id="inputWhatsapp" placeholder="Ej. 59170000000 o 56900000000" />
+          <p class="form-hint">Solo números, sin el signo + ni espacios. Si lo dejas vacío, WhatsApp abrirá la lista de chats para elegir.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="inputSubtitle">Subtítulo inicial</label>
+          <input type="text" id="inputSubtitle" value="Entre todos los planes del mundo, mi favorito empieza contigo." />
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button type="button" class="btn-primary" id="saveDrawerBtn" style="padding:12px 16px;font-size:0.9rem;">Guardar cambios</button>
+        <button type="button" class="btn-ghost" id="closeDrawerBtn">Cerrar</button>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const MONTHS_ES = [
+        'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+        'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+      ];
+
+      const PLANS = [
+        {
+          id: 'cine',
+          title: 'Noche de cine',
+          desc: 'Palomitas y tu compañía',
+          bubble: '¡Noche de cine! Yo llevo las palomitas.',
+          icon: `<svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="7" y1="5" x2="7" y2="19"/><line x1="17" y1="5" x2="17" y2="19"/><line x1="3" y1="9.5" x2="7" y2="9.5"/><line x1="3" y1="14.5" x2="7" y2="14.5"/><line x1="17" y1="9.5" x2="21" y2="9.5"/><line x1="17" y1="14.5" x2="21" y2="14.5"/></svg>`
+        },
+        {
+          id: 'sorpresa',
+          title: 'Sorpréndeme',
+          desc: 'Me dejo llevar',
+          bubble: '¡Plan sorpresa! Prometo que te va a encantar.',
+          icon: `<svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 14.8 8.7 21 9.6 16.5 14 17.6 20.2 12 17.3 6.4 20.2 7.5 14 3 9.6 9.2 8.7 12 3"/></svg>`
+        },
+        {
+          id: 'zoo',
+          title: 'Paseo al Zoo',
+          desc: 'Compartir y cambiar conocimientos',
+          bubble: '¡Paseo al Zoo! Vamos a descubrir todo juntos.',
+          icon: `<svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="1.6"/><circle cx="16.5" cy="6" r="1.4"/><circle cx="6.5" cy="6.5" r="1.4"/><path d="M12 10c-3.2 0-5.5 2.4-5.5 5.2 0 1.8 1.3 3.3 3 3.3 1.1 0 1.7-.5 2.5-.5s1.4.5 2.5.5c1.7 0 3-1.5 3-3.3 0-2.8-2.3-5.2-5.5-5.2z"/></svg>`
+        },
+        {
+          id: 'freefire',
+          title: 'Free Fire',
+          desc: 'Compartir 6 horas de juego juntos',
+          bubble: '¡Dúo en Free Fire! 6 horas de puras victorias juntos.',
+          icon: `<svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="5"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>`
+        },
+        {
+          id: 'turistico',
+          title: 'Paseo en centro turístico',
+          desc: 'Conocer más de tu ciudad',
+          bubble: '¡Ruta turística! Quiero conocer cada rincón contigo.',
+          icon: `<svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>`
+        },
+        {
+          id: 'cena',
+          title: 'Cena romántica',
+          desc: 'Una mesa para dos',
+          bubble: '¡Cena romántica! Una mesa especial solo para dos.',
+          icon: `<svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v7a3 3 0 0 0 6 0V3"/><line x1="8" y1="3" x2="8" y2="21"/><path d="M17 3v18"/><path d="M17 3c2.2 0 3.5 2 3.5 4.5S19.2 12 17 12"/></svg>`
+        }
+      ];
+
+      const state = {
+        step: 1,
+        companion: 'cerdito',
+        herName: 'Marli',
+        myName: 'Jesús',
+        whatsappNumber: '',
+        subtitle: 'Entre todos los planes del mundo, mi favorito empieza contigo.',
+        noAttempts: 0,
+        viewYear: 2026,
+        viewMonth: 11,
+        selectedDate: { year: 2026, month: 11, day: 17 },
+        selectedPlanId: 'cine'
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('para')) state.herName = params.get('para');
+      if (params.get('de')) state.myName = params.get('de');
+      if (params.get('wa')) state.whatsappNumber = params.get('wa').replace(/\D/g, '');
+
+      function renderMascotSVG(companion, mood, planId) {
+        const isPig = companion === 'cerdito';
+
+        const headMarkup = isPig
+          ? `
+            <path d="M27 36 C19 20, 34 15, 43 27 Z" fill="#f29cb5" stroke="#4d2c36" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M93 36 C101 20, 86 15, 77 27 Z" fill="#f29cb5" stroke="#4d2c36" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="60" cy="54" rx="34" ry="29" fill="#f9bfd0" stroke="#4d2c36" stroke-width="2.6"/>
+            <ellipse cx="37" cy="60" rx="5.5" ry="3.2" fill="#ee8da9" opacity="0.7"/>
+            <ellipse cx="83" cy="60" rx="5.5" ry="3.2" fill="#ee8da9" opacity="0.7"/>
+          `
+          : `
+            <path d="M28 36 C15 40, 14 63, 25 66 C32 67, 34 54, 33 44 Z" fill="#b8845c" stroke="#4d2c36" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M92 36 C105 40, 106 63, 95 66 C88 67, 86 54, 87 44 Z" fill="#b8845c" stroke="#4d2c36" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="60" cy="54" rx="33" ry="29" fill="#f4dec4" stroke="#4d2c36" stroke-width="2.6"/>
+            <circle cx="44" cy="48" r="10" fill="#d3a37b" opacity="0.65"/>
+            <ellipse cx="37" cy="61" rx="5.5" ry="3.2" fill="#f29cb5" opacity="0.65"/>
+            <ellipse cx="83" cy="61" rx="5.5" ry="3.2" fill="#f29cb5" opacity="0.65"/>
+          `;
+
+        const noseMarkup = isPig
+          ? `
+            <ellipse cx="60" cy="59" rx="11.5" ry="8" fill="#f29cb5" stroke="#4d2c36" stroke-width="2.2"/>
+            <circle cx="56.5" cy="59" r="2" fill="#4d2c36"/>
+            <circle cx="63.5" cy="59" r="2" fill="#4d2c36"/>
+          `
+          : `
+            <ellipse cx="60" cy="59" rx="10" ry="7.2" fill="#fffaf3" stroke="#4d2c36" stroke-width="2"/>
+            <ellipse cx="60" cy="56.5" rx="4.5" ry="3.2" fill="#4d2c36"/>
+          `;
+
+        let faceDetails = '';
+        if (mood === 'pleading') {
+          faceDetails = `
+            <path d="M40 48 L47 45 L40 42" fill="none" stroke="#4d2c36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M80 48 L73 45 L80 42" fill="none" stroke="#4d2c36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M39 51 C35 56, 36 62, 40 62 C44 62, 43 56, 39 51 Z" fill="#76c7f0" stroke="#4d2c36" stroke-width="1.4"/>
+            <path d="M81 51 C77 56, 78 62, 82 62 C86 62, 85 56, 81 51 Z" fill="#76c7f0" stroke="#4d2c36" stroke-width="1.4"/>
+            <path d="M56 71 Q60 68 64 71" fill="none" stroke="#4d2c36" stroke-width="2.2" stroke-linecap="round"/>
+          `;
+        } else {
+          faceDetails = `
+            <path d="M39 48 Q44 42 49 48" fill="none" stroke="#4d2c36" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M71 48 Q76 42 81 48" fill="none" stroke="#4d2c36" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M55 70 Q60 76 65 70" fill="#e56b8c" stroke="#4d2c36" stroke-width="2.1" stroke-linecap="round"/>
+          `;
+        }
+
+        const bodyFill = isPig ? '#f9bfd0' : '#f4dec4';
+        const bodyBase = `
+          <ellipse cx="60" cy="95" rx="24" ry="18" fill="${bodyFill}" stroke="#4d2c36" stroke-width="2.5"/>
+        `;
+
+        let propMarkup = `
+          <rect x="40" y="79" width="40" height="26" rx="4" fill="#fbf6ec" stroke="#4d2c36" stroke-width="2.3"/>
+          <path d="M41 80 L60 93 L79 80" fill="none" stroke="#4d2c36" stroke-width="2.1" stroke-linejoin="round"/>
+          <path d="M60 96.5 l-4.5-4.1 C53.8 90.8 55 88 57.3 88 c1.2 0 2.2.7 2.7 1.6 .5-.9 1.5-1.6 2.7-1.6 2.3 0 3.5 2.8 1.8 4.4 L60 96.5z" fill="#8f2d4b"/>
+        `;
+
+        if (mood === 'plan') {
+          if (planId === 'cine') {
+            propMarkup = `
+              <rect x="36" y="41" width="21" height="12" rx="2.5" fill="#64b5f6" stroke="#4d2c36" stroke-width="2.1"/>
+              <rect x="63" y="41" width="21" height="12" rx="2.5" fill="#e57373" stroke="#4d2c36" stroke-width="2.1"/>
+              <line x1="57" y1="45" x2="63" y2="45" stroke="#4d2c36" stroke-width="2.2"/>
+              <polygon points="46,81 74,81 70,107 50,107" fill="#fff" stroke="#4d2c36" stroke-width="2.2"/>
+              <line x1="54" y1="81" x2="55" y2="107" stroke="#8f2d4b" stroke-width="3"/>
+              <line x1="66" y1="81" x2="65" y2="107" stroke="#8f2d4b" stroke-width="3"/>
+              <circle cx="52" cy="78" r="5" fill="#ffe082" stroke="#4d2c36" stroke-width="1.8"/>
+              <circle cx="60" cy="76" r="6" fill="#fff59d" stroke="#4d2c36" stroke-width="1.8"/>
+              <circle cx="68" cy="78" r="5" fill="#ffe082" stroke="#4d2c36" stroke-width="1.8"/>
+            `;
+          } else if (planId === 'sorpresa') {
+            propMarkup = `
+              <rect x="43" y="81" width="34" height="25" rx="4" fill="#efd5dc" stroke="#4d2c36" stroke-width="2.3"/>
+              <rect x="57" y="81" width="6" height="25" fill="#8f2d4b"/>
+              <path d="M60 81 C52 72, 46 78, 55 81 Z" fill="#8f2d4b" stroke="#4d2c36" stroke-width="1.6"/>
+              <path d="M60 81 C68 72, 74 78, 65 81 Z" fill="#8f2d4b" stroke="#4d2c36" stroke-width="1.6"/>
+            `;
+          } else if (planId === 'zoo') {
+            propMarkup = `
+              <ellipse cx="60" cy="26" rx="22" ry="5" fill="#d7b98e" stroke="#4d2c36" stroke-width="2"/>
+              <path d="M46 26 C46 16, 74 16, 74 26 Z" fill="#e6cfa8" stroke="#4d2c36" stroke-width="2"/>
+              <circle cx="51" cy="89" r="8.5" fill="#6d8b74" stroke="#4d2c36" stroke-width="2.2"/>
+              <circle cx="69" cy="89" r="8.5" fill="#6d8b74" stroke="#4d2c36" stroke-width="2.2"/>
+              <circle cx="51" cy="89" r="4.5" fill="#bfe3f7"/>
+              <circle cx="69" cy="89" r="4.5" fill="#bfe3f7"/>
+            `;
+          } else if (planId === 'freefire') {
+            propMarkup = `
+              <path d="M27 50 C27 24, 93 24, 93 50" fill="none" stroke="#4d2c36" stroke-width="3.2"/>
+              <rect x="22" y="44" width="8" height="16" rx="4" fill="#8f2d4b" stroke="#4d2c36" stroke-width="2"/>
+              <rect x="90" y="44" width="8" height="16" rx="4" fill="#8f2d4b" stroke="#4d2c36" stroke-width="2"/>
+              <rect x="41" y="83" width="38" height="20" rx="10" fill="#3a3238" stroke="#4d2c36" stroke-width="2.2"/>
+              <line x1="49" y1="93" x2="55" y2="93" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="52" y1="90" x2="52" y2="96" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="68" cy="91" r="2" fill="#f29cb5"/>
+              <circle cx="72" cy="95" r="2" fill="#ffe082"/>
+            `;
+          } else if (planId === 'turistico') {
+            propMarkup = `
+              <rect x="42" y="82" width="36" height="23" rx="5" fill="#5c5358" stroke="#4d2c36" stroke-width="2.2"/>
+              <rect x="52" y="78" width="16" height="5" rx="2" fill="#8f2d4b" stroke="#4d2c36" stroke-width="1.8"/>
+              <circle cx="60" cy="93.5" r="7.5" fill="#bfe3f7" stroke="#4d2c36" stroke-width="2.2"/>
+              <circle cx="60" cy="93.5" r="3.5" fill="#4d2c36"/>
+            `;
+          } else if (planId === 'cena') {
+            propMarkup = `
+              <polygon points="60,82 50,77 50,87" fill="#8f2d4b" stroke="#4d2c36" stroke-width="1.8"/>
+              <polygon points="60,82 70,77 70,87" fill="#8f2d4b" stroke="#4d2c36" stroke-width="1.8"/>
+              <circle cx="60" cy="82" r="2.6" fill="#f9bfd0" stroke="#4d2c36" stroke-width="1.6"/>
+              <rect x="55" y="92" width="10" height="15" rx="2" fill="#fffdf9" stroke="#4d2c36" stroke-width="2"/>
+              <path d="M60 85 C57 88, 58 91, 60 91 C62 91, 63 88, 60 85 Z" fill="#ffb74d"/>
+            `;
+          }
+        }
+
+        const pawsMarkup = `
+          <circle cx="40" cy="93" r="6.5" fill="${bodyFill}" stroke="#4d2c36" stroke-width="2.3"/>
+          <circle cx="80" cy="93" r="6.5" fill="${bodyFill}" stroke="#4d2c36" stroke-width="2.3"/>
+        `;
+
+        return `
+          <svg viewBox="0 0 120 116" width="100%" height="100%" aria-hidden="true">
+            ${bodyBase}
+            ${headMarkup}
+            ${faceDetails}
+            ${noseMarkup}
+            ${propMarkup}
+            ${pawsMarkup}
+          </svg>
+        `;
+      }
+
+      function updateAllMascots() {
+        document.getElementById('mascotStep1').innerHTML = renderMascotSVG(state.companion, 'pleading', state.selectedPlanId);
+        document.getElementById('mascotStep2').innerHTML = renderMascotSVG(state.companion, 'happy', state.selectedPlanId);
+        document.getElementById('mascotStep3').innerHTML = renderMascotSVG(state.companion, 'plan', state.selectedPlanId);
+        document.getElementById('mascotStep4').innerHTML = renderMascotSVG(state.companion, 'plan', state.selectedPlanId);
+      }
+
+      const stepLabels = {
+        1: '1 de 4 · Una pregunta',
+        2: '2 de 4 · El día',
+        3: '3 de 4 · El plan',
+        4: '4 de 4 · Nuestra cita'
+      };
+
+      function goToStep(stepNumber) {
+        state.step = stepNumber;
+        document.querySelectorAll('.step-view').forEach((el, idx) => {
+          el.classList.toggle('active', idx + 1 === stepNumber);
+        });
+        document.querySelectorAll('.dot').forEach((dot) => {
+          dot.classList.toggle('active', Number(dot.dataset.dot) === stepNumber);
+        });
+        document.getElementById('footerStepText').textContent = stepLabels[stepNumber];
+        document.getElementById('companionBar').style.display = stepNumber === 4 ? 'none' : 'flex';
+        updateAllMascots();
+        if (stepNumber === 4) {
+          updateFinalSummary();
+        }
+      }
+
+      document.querySelectorAll('.companion-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.companion = btn.dataset.companion;
+          document.querySelectorAll('.companion-pill').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          updateAllMascots();
+        });
+      });
+
+      const shyZone = document.getElementById('shyZone');
+      const btnNo = document.getElementById('btnNo');
+      const shyFeedback = document.getElementById('shyFeedback');
+      const shyHint = document.getElementById('shyHint');
+      const honestBox = document.getElementById('honestBox');
+
+      function centerNoButton() {
+        const zoneRect = shyZone.getBoundingClientRect();
+        const btnRect = btnNo.getBoundingClientRect();
+        const left = Math.max(0, (zoneRect.width - btnRect.width) / 2);
+        const top = Math.max(0, (zoneRect.height - btnRect.height) / 2);
+        btnNo.style.left = `${left}px`;
+        btnNo.style.top = `${top}px`;
+      }
+
+      function dodgeNoButton(event) {
+        if (state.noAttempts >= 3) return;
+        if (event) event.preventDefault();
+
+        state.noAttempts += 1;
+        const zoneRect = shyZone.getBoundingClientRect();
+        const btnRect = btnNo.getBoundingClientRect();
+        const maxLeft = Math.max(4, zoneRect.width - btnRect.width - 4);
+        const maxTop = Math.max(4, zoneRect.height - btnRect.height - 4);
+
+        const currentLeft = parseFloat(btnNo.style.left) || maxLeft / 2;
+        let nextLeft = Math.random() * maxLeft;
+        if (Math.abs(nextLeft - currentLeft) < maxLeft * 0.35) {
+          nextLeft = currentLeft > maxLeft / 2 ? 6 : maxLeft - 6;
+        }
+        const nextTop = Math.random() * maxTop;
+
+        btnNo.style.left = `${Math.round(nextLeft)}px`;
+        btnNo.style.top = `${Math.round(nextTop)}px`;
+        shyFeedback.textContent = '¡Uy! Se escapó.';
+
+        if (state.noAttempts >= 3) {
+          shyHint.textContent = 'Ya se cansó de correr...';
+        }
+      }
+
+      btnNo.addEventListener('mouseenter', () => {
+        if (state.noAttempts < 3) dodgeNoButton();
+      });
+
+      btnNo.addEventListener('touchstart', (e) => {
+        if (state.noAttempts < 3) {
+          dodgeNoButton(e);
+        }
+      }, { passive: false });
+
+      btnNo.addEventListener('click', (e) => {
+        if (state.noAttempts < 3) {
+          dodgeNoButton(e);
+          return;
+        }
+        shyFeedback.textContent = '';
+        honestBox.classList.add('visible');
+      });
+
+      function triggerHeartsRain() {
+        const container = document.getElementById('heartsRain');
+        container.innerHTML = '';
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+
+        for (let i = 0; i < 20; i++) {
+          const heart = document.createElement('div');
+          heart.className = 'rain-heart';
+          const size = 12 + Math.round(Math.random() * 12);
+          heart.style.left = `${Math.round(Math.random() * 94)}%`;
+          heart.style.width = `${size}px`;
+          heart.style.height = `${size}px`;
+          heart.style.animationDuration = `${1.8 + Math.random() * 1.4}s`;
+          heart.style.animationDelay = `${Math.random() * 0.6}s`;
+          heart.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+          container.appendChild(heart);
+        }
+        setTimeout(() => { container.innerHTML = ''; }, 3600);
+      }
+
+      document.getElementById('btnYes').addEventListener('click', () => {
+        triggerHeartsRain();
+        goToStep(2);
+      });
+
+      function renderCalendar() {
+        const monthLabel = document.getElementById('calMonthLabel');
+        const grid = document.getElementById('calGrid');
+        const monthName = MONTHS_ES[state.viewMonth];
+        monthLabel.textContent = `${monthName.charAt(0).toUpperCase() + monthName.slice(1)} de ${state.viewYear}`;
+
+        grid.innerHTML = '';
+        const firstDayJs = new Date(state.viewYear, state.viewMonth, 1).getDay();
+        const startOffset = (firstDayJs + 6) % 7;
+        const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+
+        for (let i = 0; i < startOffset; i++) {
+          const emptyCell = document.createElement('span');
+          emptyCell.className = 'cal-day empty';
+          grid.appendChild(emptyCell);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dayBtn = document.createElement('button');
+          dayBtn.type = 'button';
+          dayBtn.className = 'cal-day';
+          dayBtn.textContent = String(d);
+          const isSelected =
+            state.selectedDate.year === state.viewYear &&
+            state.selectedDate.month === state.viewMonth &&
+            state.selectedDate.day === d;
+
+          if (isSelected) {
+            dayBtn.classList.add('selected');
+            dayBtn.setAttribute('aria-pressed', 'true');
+          } else {
+            dayBtn.setAttribute('aria-pressed', 'false');
+          }
+
+          dayBtn.setAttribute('aria-label', `${d} de ${monthName} de ${state.viewYear}`);
+          dayBtn.addEventListener('click', () => {
+            state.selectedDate = { year: state.viewYear, month: state.viewMonth, day: d };
+            renderCalendar();
+          });
+          grid.appendChild(dayBtn);
+        }
+      }
+
+      document.getElementById('prevMonthBtn').addEventListener('click', () => {
+        state.viewMonth -= 1;
+        if (state.viewMonth < 0) {
+          state.viewMonth = 11;
+          state.viewYear -= 1;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById('nextMonthBtn').addEventListener('click', () => {
+        state.viewMonth += 1;
+        if (state.viewMonth > 11) {
+          state.viewMonth = 0;
+          state.viewYear += 1;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById('toStep3Btn').addEventListener('click', () => goToStep(3));
+      document.getElementById('backToStep1Btn').addEventListener('click', () => goToStep(1));
+
+      function renderPlans() {
+        const grid = document.getElementById('plansGrid');
+        grid.innerHTML = '';
+        PLANS.forEach((plan) => {
+          const isSelected = state.selectedPlanId === plan.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'plan-card';
+          btn.setAttribute('aria-pressed', String(isSelected));
+          btn.innerHTML = `
+            ${plan.icon}
+            <span class="plan-title">${plan.title}</span>
+            <span class="plan-desc">${plan.desc}</span>
+          `;
+          btn.addEventListener('click', () => {
+            state.selectedPlanId = plan.id;
+            document.getElementById('bubbleStep3').textContent = plan.bubble;
+            renderPlans();
+            updateAllMascots();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      document.getElementById('toStep4Btn').addEventListener('click', () => goToStep(4));
+      document.getElementById('backToStep2Btn').addEventListener('click', () => goToStep(2));
+
+      function formatSelectedDate() {
+        const { day, month, year } = state.selectedDate;
+        return `${day} de ${MONTHS_ES[month]} de ${year}`;
+      }
+
+      function getSelectedPlanObj() {
+        return PLANS.find((p) => p.id === state.selectedPlanId) || PLANS[0];
+      }
+
+      function updateFinalSummary() {
+        document.getElementById('postcardCouple').textContent = `${state.myName} y ${state.herName}`;
+        document.getElementById('summaryDate').textContent = formatSelectedDate();
+        document.getElementById('summaryPlan').textContent = getSelectedPlanObj().title;
+      }
+
+      function buildInviteMessage() {
+        const planObj = getSelectedPlanObj();
+        const extra = document.getElementById('extraDetailsInput').value.trim();
+        const companionName = state.companion === 'cerdito' ? 'Cerdito' : 'Perrito';
+
+        let msg = `¡Hola ${state.myName}! Soy ${state.herName} y digo que ¡SÍ! a nuestra cita ❤️\n\n`;
+        msg += `• Cómplice elegido: ${companionName}\n`;
+        msg += `• Fecha: ${formatSelectedDate()}\n`;
+        msg += `• Plan: ${planObj.title} (${planObj.desc})\n`;
+        if (extra) {
+          msg += `• Detalle: ${extra}\n`;
+        }
+        msg += `\nAhora solo falta esperar el día y ser felices. ✨`;
+        return msg;
+      }
+
+      function openWhatsAppWithText(text) {
+        const encoded = encodeURIComponent(text);
+        const cleanNumber = state.whatsappNumber.replace(/\D/g, '');
+        const url = cleanNumber
+          ? `https://wa.me/${cleanNumber}?text=${encoded}`
+          : `https://wa.me/?text=${encoded}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      document.getElementById('sendWhatsappBtn').addEventListener('click', () => {
+        openWhatsAppWithText(buildInviteMessage());
+      });
+
+      document.getElementById('btnSendNoWa').addEventListener('click', () => {
+        const msg = `Hola ${state.myName}, abrí tu cartita. Quiero responderte con sinceridad: por ahora prefiero decir que no, pero gracias por el detalle tan lindo.`;
+        openWhatsAppWithText(msg);
+      });
+
+      document.getElementById('copyInviteBtn').addEventListener('click', async () => {
+        const text = buildInviteMessage();
+        const statusEl = document.getElementById('copyStatus');
+        try {
+          await navigator.clipboard.writeText(text);
+          statusEl.textContent = '¡Invitación copiada al portapapeles! Ya puedes pegarla donde quieras.';
+        } catch (err) {
+          const area = document.createElement('textarea');
+          area.value = text;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          document.body.removeChild(area);
+          statusEl.textContent = '¡Invitación copiada al portapapeles!';
+        }
+      });
+
+      document.getElementById('changePlanBtn').addEventListener('click', () => goToStep(3));
+      document.getElementById('changeDateBtn').addEventListener('click', () => goToStep(2));
+
+      const drawer = document.getElementById('customDrawer');
+      function applyCustomTexts() {
+        document.getElementById('bubbleStep1').textContent = `Para ${state.herName}...`;
+        document.getElementById('subtitleStep1').textContent = state.subtitle;
+        document.getElementById('postcardCouple').textContent = `${state.myName} y ${state.herName}`;
+        document.getElementById('inputHerName').value = state.herName;
+        document.getElementById('inputMyName').value = state.myName;
+        document.getElementById('inputWhatsapp').value = state.whatsappNumber;
+        document.getElementById('inputSubtitle').value = state.subtitle;
+      }
+
+      document.getElementById('openDrawerBtn').addEventListener('click', () => {
+        applyCustomTexts();
+        drawer.classList.add('open');
+      });
+
+      document.getElementById('closeDrawerBtn').addEventListener('click', () => {
+        drawer.classList.remove('open');
+      });
+
+      document.getElementById('saveDrawerBtn').addEventListener('click', () => {
+        const her = document.getElementById('inputHerName').value.trim();
+        const me = document.getElementById('inputMyName').value.trim();
+        const wa = document.getElementById('inputWhatsapp').value.replace(/\D/g, '');
+        const sub = document.getElementById('inputSubtitle').value.trim();
+
+        if (her) state.herName = her;
+        if (me) state.myName = me;
+        state.whatsappNumber = wa;
+        if (sub) state.subtitle = sub;
+
+        applyCustomTexts();
+        drawer.classList.remove('open');
+      });
+
+      applyCustomTexts();
+      updateAllMascots();
+      renderCalendar();
+      renderPlans();
+      window.addEventListener('load', centerNoButton);
+      window.addEventListener('resize', () => {
+        if (state.noAttempts === 0) centerNoButton();
+      });
+      setTimeout(centerNoButton, 40);
+    })();
+  </script>
+</body>
+</html>
