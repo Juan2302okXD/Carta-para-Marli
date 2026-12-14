@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Marli — Una pregunta del corazón</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-rose: #d8bcc3;
+      --bg-rose-deep: #c5a1aa;
+      --card-ivory: #f8f5f0;
+      --card-surface: #f2ece4;
+      --card-panel: #f4efe8;
+      --pink-circle: #efd5dc;
+      --pink-circle-ring: #e4bcc7;
+      --pink-pill: #e7c9d1;
+      --burgundy: #8f2d4b;
+      --burgundy-dark: #6b1d36;
+      --burgundy-soft: rgba(143, 45, 75, 0.12);
+      --ink-main: #2d2327;
+      --ink-soft: #67585e;
+      --ink-muted: #8b7b82;
+      --border-soft: rgba(143, 45, 75, 0.16);
+      --border-card: rgba(143, 45, 75, 0.14);
+      --shadow-card: 0 22px 48px rgba(74, 29, 44, 0.16), 0 4px 14px rgba(74, 29, 44, 0.08);
+      --shadow-btn: 0 6px 0 var(--burgundy-dark), 0 12px 22px rgba(107, 29, 54, 0.24);
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      color: var(--ink-main);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.35), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(143, 45, 75, 0.16), transparent 45%),
+        linear-gradient(155deg, #dec3ca 0%, var(--bg-rose) 52%, var(--bg-rose-deep) 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      min-height: 670px;
+      background-color: var(--card-ivory);
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(160, 140, 130, 0.03) 0px,
+          rgba(160, 140, 130, 0.03) 1px,
+          transparent 1px,
+          transparent 6px
+        ),
+        radial-gradient(circle at top center, rgba(255, 255, 255, 0.8), rgba(248, 245, 240, 0.4));
+      border-radius: 34px;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: var(--shadow-card);
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      z-index: 2;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--ink-main);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-heart {
+      width: 16px;
+      height: 16px;
+      color: var(--burgundy);
+      flex-shrink: 0;
+    }
+
+    .top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.65);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .edit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--burgundy);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .edit-btn:hover,
+    .edit-btn:focus-visible {
+      background: #fff;
+      outline: 2px solid var(--burgundy);
+      outline-offset: 2px;
+    }
+
+    /* Companion switcher */
+    .companion-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      z-index: 2;
+    }
+
+    .companion-label {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .companion-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .companion-pill {
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--ink-soft);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .companion-pill[aria-pressed="true"] {
+      background: var(--pink-pill);
+      color: var(--burgundy-dark);
+      border-color: rgba(143, 45, 75, 0.34);
+      box-shadow: 0 2px 6px rgba(143, 45, 75, 0.12);
+    }
+
+    .companion-pill:focus-visible {
+      outline: 2px solid var(--burgundy);
+      outline-offset: 2px;
+    }
+
+    /* Step container */
+    .step-view {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+      animation: fadeStep 0.32s ease;
+    }
+
+    .step-view.active {
+      display: flex;
+    }
+
+    @keyframes fadeStep {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .step-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+
+    /* Speech bubble */
+    .speech-bubble {
+      position: relative;
+      display: inline-block;
+      background: #fffdfb;
+      border: 1px solid rgba(143, 45, 75, 0.14);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--ink-main);
+      box-shadow: 0 4px 12px rgba(74, 29, 44, 0.06);
+      margin-bottom: 10px;
+      max-width: 92%;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 10px;
+      height: 10px;
+      background: #fffdfb;
+      border-right: 1px solid rgba(143, 45, 75, 0.14);
+      border-bottom: 1px solid rgba(143, 45, 75, 0.14);
+    }
+
+    /* Mascot stage */
+    .mascot-stage {
+      position: relative;
+      width: 158px;
+      height: 158px;
+      margin: 2px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mascot-circle {
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f7e4e9, var(--pink-circle));
+      border: 4px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        inset 0 2px 10px rgba(143, 45, 75, 0.08),
+        0 8px 18px rgba(
